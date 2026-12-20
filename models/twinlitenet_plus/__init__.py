@@ -9,6 +9,7 @@ from .blocks import (
     DilatedConv,
     StrideESP,
 )
+from .attention import GCN, PCAA, patch_recover, patch_split
 from .encoder import Encoder
 from .config import (
     LARGE,
@@ -21,6 +22,10 @@ from .config import (
 )
 
 __all__ = [
+    "GCN",
+    "PCAA",
+    "patch_recover",
+    "patch_split",
     "Encoder",
     "AvgDownsampler",
     "BatchnormRelu",
