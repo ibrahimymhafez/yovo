@@ -1,0 +1,2691 @@
+{
+  "meta": {
+    "timestamp": "2026-12-20 17:17:32",
+    "python": "3.14.10",
+    "torch": "2.16.0+cu132",
+    "platform": "Linux-7.3.8-arch1-1-x86_64-with-glibc2.44",
+    "cpu": "x86_64",
+    "cpu_count": 12,
+    "torch_threads": 6,
+    "cuda_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "cuda_version": "13.2",
+    "config": {
+      "models": [
+        "twinlitenet",
+        "twinlitenet_plus_nano",
+        "twinlitenet_plus_small",
+        "twinlitenet_plus_medium",
+        "twinlitenet_plus_large"
+      ],
+      "devices": "both",
+      "precisions": [
+        "fp32",
+        "fp16"
+      ],
+      "batch_sizes": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "fuse": "both",
+      "input_hw": [
+        384,
+        640
+      ],
+      "warmup": 10,
+      "iters": 50,
+      "cpu_warmup": 3,
+      "cpu_iters": 20,
+      "cpu_max_batch": 4,
+      "threads": null,
+      "seed": 0
+    },
+    "note": "MACs = multiply-accumulates (papers' 'FLOPs'); latency is per synchronized call; random weights."
+  },
+  "models": {
+    "twinlitenet": {
+      "params": 439633,
+      "macs": 4505299200.0,
+      "size_fp32_mib": 1.6770668029785156,
+      "size_fp16_mib": 0.8385334014892578,
+      "fusion_rel_err": 1.8857400865846856e-06,
+      "fused_pairs": 7
+    },
+    "twinlitenet_plus_nano": {
+      "params": 30055,
+      "macs": 351313408.0,
+      "size_fp32_mib": 0.11465072631835938,
+      "size_fp16_mib": 0.05732536315917969,
+      "fusion_rel_err": 4.839921062823434e-07,
+      "fused_pairs": 16
+    },
+    "twinlitenet_plus_small": {
+      "params": 119410,
+      "macs": 1265048576.0,
+      "size_fp32_mib": 0.45551300048828125,
+      "size_fp16_mib": 0.22775650024414062,
+      "fusion_rel_err": 4.579678649995503e-07,
+      "fused_pairs": 16
+    },
+    "twinlitenet_plus_medium": {
+      "params": 474655,
+      "macs": 4391094016.0,
+      "size_fp32_mib": 1.8106651306152344,
+      "size_fp16_mib": 0.9053325653076172,
+      "fusion_rel_err": 4.516710473739695e-07,
+      "fused_pairs": 16
+    },
+    "twinlitenet_plus_large": {
+      "params": 1935532,
+      "macs": 17097009920.0,
+      "size_fp32_mib": 7.3834686279296875,
+      "size_fp16_mib": 3.6917343139648438,
+      "fusion_rel_err": 3.435572598567301e-07,
+      "fused_pairs": 16
+    }
+  },
+  "rows": [
+    {
+      "model": "twinlitenet",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 1,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 87.37172024993924,
+        "std": 4.1743603503164595,
+        "min": 83.291992006707,
+        "p50": 86.35720950405812,
+        "p95": 90.71690914206556,
+        "max": 102.36765501031186
+      },
+      "fps": 11.44535093436821,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 2,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 188.38521814905107,
+        "std": 7.926265690054383,
+        "min": 178.16444899654016,
+        "p50": 186.639715997444,
+        "p95": 201.3459338413668,
+        "max": 211.73473200178705
+      },
+      "fps": 10.616544225978457,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 4,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 408.43774405075237,
+        "std": 23.68740511510291,
+        "min": 373.41091700363904,
+        "p50": 401.67057199869305,
+        "p95": 446.4896887460782,
+        "max": 447.38367199897766
+      },
+      "fps": 9.793414194117576,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 1,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 80.45296505151782,
+        "std": 5.80108372007778,
+        "min": 74.03457000327762,
+        "p50": 78.47516099718632,
+        "p95": 90.18354621366599,
+        "max": 96.42571500444319
+      },
+      "fps": 12.429622691465168,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 2,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 187.10752629776835,
+        "std": 12.950862136967071,
+        "min": 169.31215999647975,
+        "p50": 182.85625699354568,
+        "p95": 209.45460605216795,
+        "max": 219.57860499969684
+      },
+      "fps": 10.689040893080602,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 4,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 384.73056470174924,
+        "std": 10.211291206575051,
+        "min": 374.8933620081516,
+        "p50": 379.38891500380123,
+        "p95": 407.2505948606704,
+        "max": 407.4855079961708
+      },
+      "fps": 10.396886462870137,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 1,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 9.900244340242352,
+        "std": 1.0498168241661774,
+        "min": 9.445547009818256,
+        "p50": 9.473029000218958,
+        "p95": 12.506305139686447,
+        "max": 12.539041999843903
+      },
+      "fps": 101.00760805823916,
+      "peak_mem_mib": 117.63671875
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 2,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 19.65475777979009,
+        "std": 0.252701616785942,
+        "min": 19.431433000136167,
+        "p50": 19.5731749990955,
+        "p95": 20.25259290676331,
+        "max": 20.467346999794245
+      },
+      "fps": 101.75653256111305,
+      "peak_mem_mib": 233.53515625
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 4,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 38.358462939504534,
+        "std": 0.28463552826366506,
+        "min": 37.94969301088713,
+        "p50": 38.38935300154844,
+        "p95": 38.827621344535146,
+        "max": 38.982591999229044
+      },
+      "fps": 104.27946516805001,
+      "peak_mem_mib": 467.64453125
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 8,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 73.49048450065311,
+        "std": 0.2184861898452551,
+        "min": 73.00256199960131,
+        "p50": 73.4655609994661,
+        "p95": 73.83426815649727,
+        "max": 73.90553600271232
+      },
+      "fps": 108.8576304042315,
+      "peak_mem_mib": 929.26953125
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 16,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 146.33582200011006,
+        "std": 0.3601188993184952,
+        "min": 145.5359889951069,
+        "p50": 146.36651999899186,
+        "p95": 146.93898260229616,
+        "max": 147.0458269905066
+      },
+      "fps": 109.33754825929066,
+      "peak_mem_mib": 1856.11328125
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 1,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 9.55842252005823,
+        "std": 0.0358348257880951,
+        "min": 9.503645997028798,
+        "p50": 9.54715849366039,
+        "p95": 9.631903399713337,
+        "max": 9.641886994359083
+      },
+      "fps": 104.61977359773671,
+      "peak_mem_mib": 117.62158203125
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 2,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 19.788791699684225,
+        "std": 0.1902400950068141,
+        "min": 19.57553401007317,
+        "p50": 19.75140199647285,
+        "p95": 20.225395940360613,
+        "max": 20.52306199038867
+      },
+      "fps": 101.06731276735378,
+      "peak_mem_mib": 233.52001953125
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 4,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 38.609694100450724,
+        "std": 0.2863047524965656,
+        "min": 38.10932399937883,
+        "p50": 38.62500649847789,
+        "p95": 39.06829664192628,
+        "max": 39.211754003190435
+      },
+      "fps": 103.60092441015492,
+      "peak_mem_mib": 468.25439453125
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 8,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 74.06935972045176,
+        "std": 0.3000017574144601,
+        "min": 73.56535400322173,
+        "p50": 74.02072200056864,
+        "p95": 74.68219375732588,
+        "max": 74.78455299860798
+      },
+      "fps": 108.00687396506642,
+      "peak_mem_mib": 928.91064453125
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 16,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 146.83259605895728,
+        "std": 0.385745984712313,
+        "min": 146.10312700096983,
+        "p50": 146.75715599878458,
+        "p95": 147.46922728954814,
+        "max": 148.08325200283434
+      },
+      "fps": 108.9676300048224,
+      "peak_mem_mib": 1856.09814453125
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 1,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 7.102969318802934,
+        "std": 0.031045134178904803,
+        "min": 7.050027998047881,
+        "p50": 7.09931600431446,
+        "p95": 7.156371951714391,
+        "max": 7.212313998024911
+      },
+      "fps": 140.78619167800804,
+      "peak_mem_mib": 58.85302734375
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 2,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 13.132311440131161,
+        "std": 0.17304099875551393,
+        "min": 12.986385001568124,
+        "p50": 13.06446750095347,
+        "p95": 13.535948907519924,
+        "max": 13.636792995384894
+      },
+      "fps": 152.29611398707618,
+      "peak_mem_mib": 116.80224609375
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 4,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 24.73181414010469,
+        "std": 0.15191639474986615,
+        "min": 24.52314700349234,
+        "p50": 24.693428007594775,
+        "p95": 25.074148696876364,
+        "max": 25.121926999418065
+      },
+      "fps": 161.7350016193785,
+      "peak_mem_mib": 232.70068359375
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 8,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 48.3625723188743,
+        "std": 0.3361372427810064,
+        "min": 47.7905949956039,
+        "p50": 48.2573500048602,
+        "p95": 48.93583399607451,
+        "max": 49.05184400558937
+      },
+      "fps": 165.4171731654949,
+      "peak_mem_mib": 466.49755859375
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 16,
+      "params": 439633,
+      "oom": false,
+      "latency_ms": {
+        "mean": 94.15663095889613,
+        "std": 0.5087374885223446,
+        "min": 93.41998200397938,
+        "p50": 94.13955499621807,
+        "p95": 94.92804799810983,
+        "max": 95.22990699042566
+      },
+      "fps": 169.9296144844516,
+      "peak_mem_mib": 928.09130859375
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 1,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 7.076765619567595,
+        "std": 0.029236545083641187,
+        "min": 7.015954004600644,
+        "p50": 7.070231498801149,
+        "p95": 7.129160199838225,
+        "max": 7.164854992879555
+      },
+      "fps": 141.30749183425718,
+      "peak_mem_mib": 58.83935546875
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 2,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 13.241978499281686,
+        "std": 0.26608925703736785,
+        "min": 13.011061993893236,
+        "p50": 13.123424003424589,
+        "p95": 13.903639597265283,
+        "max": 13.979159004520625
+      },
+      "fps": 151.03483215204514,
+      "peak_mem_mib": 116.78857421875
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 4,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 24.81275879952591,
+        "std": 0.24092434804862733,
+        "min": 24.55092899617739,
+        "p50": 24.713564998819493,
+        "p95": 25.291115848813206,
+        "max": 25.43985600641463
+      },
+      "fps": 161.20738658356794,
+      "peak_mem_mib": 232.68701171875
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 8,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 48.51564927987056,
+        "std": 0.383277208275197,
+        "min": 47.88558300060686,
+        "p50": 48.44887650688179,
+        "p95": 49.30775559696485,
+        "max": 49.44717999023851
+      },
+      "fps": 164.89524759012653,
+      "peak_mem_mib": 466.48388671875
+    },
+    {
+      "model": "twinlitenet",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 16,
+      "params": 439339,
+      "oom": false,
+      "latency_ms": {
+        "mean": 94.70808999962173,
+        "std": 0.46674355635679926,
+        "min": 93.80091101047583,
+        "p50": 94.66516599059105,
+        "p95": 95.34186605087598,
+        "max": 95.56093999708537
+      },
+      "fps": 168.9401612899585,
+      "peak_mem_mib": 928.07763671875
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 1,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 17.67593040058273,
+        "std": 1.3232530904494342,
+        "min": 15.59144900238607,
+        "p50": 17.883777996758,
+        "p95": 19.649290956294863,
+        "max": 20.349003010778688
+      },
+      "fps": 56.574108255542384,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 2,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 36.50785449863179,
+        "std": 3.627892555316068,
+        "min": 33.23322501091752,
+        "p50": 35.79938099574065,
+        "p95": 41.83508874630207,
+        "max": 48.06778700731229
+      },
+      "fps": 54.78273175639381,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 4,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 102.99256145081017,
+        "std": 7.3321188192249656,
+        "min": 96.35770300519653,
+        "p50": 99.63018100097543,
+        "p95": 115.35149421106325,
+        "max": 116.82895699050277
+      },
+      "fps": 38.837756277286324,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 1,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 19.30157224924187,
+        "std": 1.421875844160517,
+        "min": 17.49643200309947,
+        "p50": 19.12202399398666,
+        "p95": 21.682787344616376,
+        "max": 23.307483992539346
+      },
+      "fps": 51.80925092976703,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 2,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 37.85563900091802,
+        "std": 1.7829444819517348,
+        "min": 34.97693499957677,
+        "p50": 38.12690600170754,
+        "p95": 40.53516705243965,
+        "max": 41.583246013033204
+      },
+      "fps": 52.83228741566082,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 4,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 93.61449485004414,
+        "std": 7.873490810903878,
+        "min": 84.04920599423349,
+        "p50": 93.8112545045442,
+        "p95": 109.19746305444279,
+        "max": 111.11650199745782
+      },
+      "fps": 42.72842583199726,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 1,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 4.837495660176501,
+        "std": 0.3163784795302649,
+        "min": 4.2973560048267245,
+        "p50": 4.864230002567638,
+        "p95": 5.29526239624829,
+        "max": 5.5511309910798445
+      },
+      "fps": 206.71853170479415,
+      "peak_mem_mib": 14.38671875
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 2,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 5.5659127596300095,
+        "std": 0.14846439256329375,
+        "min": 5.422888993052766,
+        "p50": 5.5108400047174655,
+        "p95": 5.8420761008164845,
+        "max": 6.186970000271685
+      },
+      "fps": 359.33010206450825,
+      "peak_mem_mib": 28.87890625
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 4,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 10.954738560831174,
+        "std": 0.26127558202885165,
+        "min": 10.668793998775072,
+        "p50": 10.831846499058884,
+        "p95": 11.454228948423406,
+        "max": 11.487096999189816
+      },
+      "fps": 365.13879156386787,
+      "peak_mem_mib": 57.47265625
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 8,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 22.631833418563474,
+        "std": 0.2838640669946661,
+        "min": 22.37119800702203,
+        "p50": 22.508846486744005,
+        "p95": 23.264377648592927,
+        "max": 23.415786999976262
+      },
+      "fps": 353.4843974875717,
+      "peak_mem_mib": 114.73828125
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 16,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 47.14240901987068,
+        "std": 0.36126397843622016,
+        "min": 46.56076400715392,
+        "p50": 47.05810750601813,
+        "p95": 47.81534230278339,
+        "max": 47.99489899596665
+      },
+      "fps": 339.39716558090925,
+      "peak_mem_mib": 229.08203125
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 1,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 4.04459466051776,
+        "std": 0.12415737445310474,
+        "min": 3.9294820016948506,
+        "p50": 4.020794003736228,
+        "p95": 4.222272551123751,
+        "max": 4.68104898754973
+      },
+      "fps": 247.24356429625195,
+      "peak_mem_mib": 14.35546875
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 2,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 5.649504718894605,
+        "std": 0.23630840545713033,
+        "min": 5.4047550074756145,
+        "p50": 5.533231997105759,
+        "p95": 6.2196678009058814,
+        "max": 6.37325199204497
+      },
+      "fps": 354.01333382571715,
+      "peak_mem_mib": 29.00390625
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 4,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 10.943482960865367,
+        "std": 0.1744075027625894,
+        "min": 10.713317999034189,
+        "p50": 10.894113998801913,
+        "p95": 11.225056951661827,
+        "max": 11.246103007579222
+      },
+      "fps": 365.5143444097523,
+      "peak_mem_mib": 58.37890625
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 8,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 22.738586999184918,
+        "std": 0.2713102421312554,
+        "min": 22.414378996472806,
+        "p50": 22.62261649593711,
+        "p95": 23.306036747817416,
+        "max": 23.40140100568533
+      },
+      "fps": 351.82485175032053,
+      "peak_mem_mib": 115.70703125
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 16,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 47.40839386067819,
+        "std": 0.3113309217369586,
+        "min": 46.92423999949824,
+        "p50": 47.35476150381146,
+        "p95": 47.88021329950425,
+        "max": 48.251393003738485
+      },
+      "fps": 337.4929774465706,
+      "peak_mem_mib": 229.05078125
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 1,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 5.695145160134416,
+        "std": 0.12594489134551223,
+        "min": 5.559826997341588,
+        "p50": 5.649751998134889,
+        "p95": 5.9369444476033095,
+        "max": 6.109783993451856
+      },
+      "fps": 175.58814953478694,
+      "peak_mem_mib": 10.95849609375
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 2,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 7.855950340454001,
+        "std": 0.25769133565094093,
+        "min": 7.638137001777068,
+        "p50": 7.738206004432868,
+        "p95": 8.442913302133093,
+        "max": 8.564353993278928
+      },
+      "fps": 254.5840940084683,
+      "peak_mem_mib": 16.701171875
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 4,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 13.986517639423255,
+        "std": 0.25518755270372107,
+        "min": 13.692345994058996,
+        "p50": 13.895089003199246,
+        "p95": 14.562894903065171,
+        "max": 14.716728997882456
+      },
+      "fps": 285.98970116230754,
+      "peak_mem_mib": 33.537109375
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 8,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 26.578420960286167,
+        "std": 0.23466633311105484,
+        "min": 26.221539999824017,
+        "p50": 26.56419599952642,
+        "p95": 27.02746345094056,
+        "max": 27.145553001901135
+      },
+      "fps": 300.9960603737034,
+      "peak_mem_mib": 66.818359375
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 16,
+      "params": 30055,
+      "oom": false,
+      "latency_ms": {
+        "mean": 42.53196842037141,
+        "std": 0.20900132776668187,
+        "min": 42.085331995622255,
+        "p50": 42.554807994747534,
+        "p95": 42.85625095872092,
+        "max": 42.94371099967975
+      },
+      "fps": 376.1876206119002,
+      "peak_mem_mib": 132.6865234375
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 1,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 5.038438999908976,
+        "std": 0.09364390392380621,
+        "min": 4.933065007207915,
+        "p50": 5.013947498810012,
+        "p95": 5.20063615476829,
+        "max": 5.429700991953723
+      },
+      "fps": 198.47417027735492,
+      "peak_mem_mib": 10.92724609375
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 2,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 7.16552736092126,
+        "std": 0.12229419164145625,
+        "min": 7.026863997452892,
+        "p50": 7.113567509804852,
+        "p95": 7.433725655573653,
+        "max": 7.511609001085162
+      },
+      "fps": 279.1141390244951,
+      "peak_mem_mib": 16.669921875
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 4,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 13.660905080032535,
+        "std": 0.2233561047979735,
+        "min": 13.415645007626154,
+        "p50": 13.544863504648674,
+        "p95": 14.10193545234506,
+        "max": 14.271438994910568
+      },
+      "fps": 292.8063679943579,
+      "peak_mem_mib": 33.662109375
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 8,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 26.506513520143926,
+        "std": 0.29780717417469366,
+        "min": 26.00453000923153,
+        "p50": 26.45687849872047,
+        "p95": 26.952963046642253,
+        "max": 27.08798399544321
+      },
+      "fps": 301.8126089619561,
+      "peak_mem_mib": 67.177734375
+    },
+    {
+      "model": "twinlitenet_plus_nano",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 16,
+      "params": 29935,
+      "oom": false,
+      "latency_ms": {
+        "mean": 42.6305638012127,
+        "std": 0.25197878122168105,
+        "min": 42.17509098816663,
+        "p50": 42.58335149643244,
+        "p95": 43.06398184999125,
+        "max": 43.13998098950833
+      },
+      "fps": 375.3175790638934,
+      "peak_mem_mib": 132.6552734375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 1,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 32.80975544912508,
+        "std": 1.2556889721505744,
+        "min": 31.125900000915863,
+        "p50": 32.518191503186245,
+        "p95": 34.674412294407375,
+        "max": 34.994757996173576
+      },
+      "fps": 30.47873982330053,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 2,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 71.18253229928087,
+        "std": 3.7210929536960524,
+        "min": 66.22654700186104,
+        "p50": 70.36068599700229,
+        "p95": 78.38201855047373,
+        "max": 81.43962299800478
+      },
+      "fps": 28.096780704445454,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 4,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 189.40250514860963,
+        "std": 7.62158500617637,
+        "min": 180.3798249893589,
+        "p50": 187.27944499551086,
+        "p95": 201.97780015078024,
+        "max": 202.40773500700016
+      },
+      "fps": 21.119044845058973,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 1,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 31.949810600781348,
+        "std": 1.2215999373227637,
+        "min": 30.45540500897914,
+        "p50": 31.483749502513092,
+        "p95": 34.116634153906496,
+        "max": 35.78004900191445
+      },
+      "fps": 31.299090078973567,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 2,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 65.66839819934103,
+        "std": 1.3892890285196546,
+        "min": 63.82928599487059,
+        "p50": 65.45089899736922,
+        "p95": 68.81159634285723,
+        "max": 69.74689700291492
+      },
+      "fps": 30.456049710986704,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 4,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 193.29072365144384,
+        "std": 16.840793691134685,
+        "min": 168.06104000716005,
+        "p50": 196.53483699948993,
+        "p95": 221.08606469846563,
+        "max": 222.47851200518198
+      },
+      "fps": 20.6942160722265,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 1,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 6.412639859190676,
+        "std": 0.5431632735322444,
+        "min": 5.711573001462966,
+        "p50": 6.235456501599401,
+        "p95": 7.098825505090645,
+        "max": 7.222653992357664
+      },
+      "fps": 155.9420179455092,
+      "peak_mem_mib": 25.05224609375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 2,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 10.02952025970444,
+        "std": 0.2630951155883421,
+        "min": 9.895474999211729,
+        "p50": 9.964640994439833,
+        "p95": 10.155586104519898,
+        "max": 11.524898000061512
+      },
+      "fps": 199.41133256746,
+      "peak_mem_mib": 50.44287109375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 4,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 19.44540125929052,
+        "std": 0.27199851726163304,
+        "min": 19.145332000334747,
+        "p50": 19.341061502927914,
+        "p95": 19.967815549171064,
+        "max": 20.353550993604586
+      },
+      "fps": 205.7041635018409,
+      "peak_mem_mib": 100.82568359375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 8,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 38.56064192048507,
+        "std": 0.3199979739583332,
+        "min": 38.1010970013449,
+        "p50": 38.43950500595383,
+        "p95": 39.18192504934268,
+        "max": 39.41533500619698
+      },
+      "fps": 207.46542592565237,
+      "peak_mem_mib": 200.2099609375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 16,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 76.37608831864782,
+        "std": 0.3215402588001256,
+        "min": 75.77374500397127,
+        "p50": 76.32360250136117,
+        "p95": 76.90571450293646,
+        "max": 77.00941599614453
+      },
+      "fps": 209.48964986589232,
+      "peak_mem_mib": 397.43505859375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 1,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 5.654691519739572,
+        "std": 0.1636602169331032,
+        "min": 5.414061990450136,
+        "p50": 5.600588505330961,
+        "p95": 6.01680880135973,
+        "max": 6.140522003988735
+      },
+      "fps": 176.84430645052328,
+      "peak_mem_mib": 25.54833984375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 2,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 10.11560790007934,
+        "std": 0.2741018280943119,
+        "min": 9.951830987120047,
+        "p50": 9.983135001675691,
+        "p95": 10.781725941342302,
+        "max": 10.836610003025271
+      },
+      "fps": 197.7142668790388,
+      "peak_mem_mib": 50.41162109375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 4,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 19.41671269829385,
+        "std": 0.21947128646104788,
+        "min": 19.1834549914347,
+        "p50": 19.289714502519928,
+        "p95": 19.835586249973858,
+        "max": 19.942215003538877
+      },
+      "fps": 206.00809530191384,
+      "peak_mem_mib": 100.79443359375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 8,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 38.72267071972601,
+        "std": 0.25145737806200014,
+        "min": 38.27884199563414,
+        "p50": 38.71496899955673,
+        "p95": 39.11350619309815,
+        "max": 39.18679400521796
+      },
+      "fps": 206.5973201565526,
+      "peak_mem_mib": 200.1787109375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 16,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 76.79269818065222,
+        "std": 0.3662402122990632,
+        "min": 76.12696100841276,
+        "p50": 76.77717200567713,
+        "p95": 77.41711709459196,
+        "max": 77.53230100206565
+      },
+      "fps": 208.35314266937908,
+      "peak_mem_mib": 397.40380859375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 1,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 7.477307940425817,
+        "std": 0.24062281746448588,
+        "min": 7.258962010382675,
+        "p50": 7.396070504910313,
+        "p95": 7.839862742548576,
+        "max": 8.442895006737672
+      },
+      "fps": 133.73797200373858,
+      "peak_mem_mib": 14.77490234375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 2,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 10.181448360090144,
+        "std": 0.08555085386920715,
+        "min": 10.130930008017458,
+        "p50": 10.163340004510246,
+        "p95": 10.257905150501756,
+        "max": 10.675056008039974
+      },
+      "fps": 196.43570632246397,
+      "peak_mem_mib": 29.21826171875
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 4,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 19.48507765890099,
+        "std": 0.2674899788363168,
+        "min": 19.214763000491075,
+        "p50": 19.38251400133595,
+        "p95": 20.086790093046147,
+        "max": 20.306753009208478
+      },
+      "fps": 205.2852993466391,
+      "peak_mem_mib": 58.73974609375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 8,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 39.03640594013268,
+        "std": 0.17431807950451267,
+        "min": 38.74997999810148,
+        "p50": 38.994957503746264,
+        "p95": 39.342118500644574,
+        "max": 39.38087000278756
+      },
+      "fps": 204.9368994745321,
+      "peak_mem_mib": 115.30859375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 16,
+      "params": 119410,
+      "oom": false,
+      "latency_ms": {
+        "mean": 69.3695224809926,
+        "std": 0.23412354504766816,
+        "min": 68.77110600180458,
+        "p50": 69.37184399430407,
+        "p95": 69.70182380464394,
+        "max": 69.74107600399293
+      },
+      "fps": 230.64884156271992,
+      "peak_mem_mib": 231.87109375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 1,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 6.764857920643408,
+        "std": 0.23287017139732608,
+        "min": 6.5057409956352785,
+        "p50": 6.67497499671299,
+        "p95": 7.228184596897336,
+        "max": 7.534040007158183
+      },
+      "fps": 147.8227646065462,
+      "peak_mem_mib": 14.74365234375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 2,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 9.87432886089664,
+        "std": 0.022172156181752303,
+        "min": 9.825672997976653,
+        "p50": 9.875957497570198,
+        "p95": 9.90654304769123,
+        "max": 9.919328993419185
+      },
+      "fps": 202.54541125526072,
+      "peak_mem_mib": 29.71435546875
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 4,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 19.268528199463617,
+        "std": 0.24387947814370836,
+        "min": 19.051063994993456,
+        "p50": 19.150255997374188,
+        "p95": 19.775276153086452,
+        "max": 20.04022001347039
+      },
+      "fps": 207.59239930485967,
+      "peak_mem_mib": 58.81005859375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 8,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 38.94737713912036,
+        "std": 0.23658726899102459,
+        "min": 38.53502399579156,
+        "p50": 38.871389500855,
+        "p95": 39.32198860056815,
+        "max": 39.33565499028191
+      },
+      "fps": 205.4053594270015,
+      "peak_mem_mib": 115.46484375
+    },
+    {
+      "model": "twinlitenet_plus_small",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 16,
+      "params": 119174,
+      "oom": false,
+      "latency_ms": {
+        "mean": 69.79007402027491,
+        "std": 0.3679650846834344,
+        "min": 69.14211600087583,
+        "p50": 69.82580500334734,
+        "p95": 70.37917724228464,
+        "max": 70.53844901383854
+      },
+      "fps": 229.25896303465439,
+      "peak_mem_mib": 230.83984375
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 1,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 65.52141914944514,
+        "std": 1.8435087274480209,
+        "min": 61.80506599775981,
+        "p50": 65.33567049336853,
+        "p95": 68.58368414832512,
+        "max": 68.72172199655324
+      },
+      "fps": 15.262184686798994,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 2,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 151.95106980245328,
+        "std": 3.290685189189501,
+        "min": 143.92877800855786,
+        "p50": 151.28298399940832,
+        "p95": 157.61069726140704,
+        "max": 159.44161800143775
+      },
+      "fps": 13.162131748069534,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 4,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 387.8007859522768,
+        "std": 30.514189696840205,
+        "min": 361.63742700591683,
+        "p50": 376.1273584968876,
+        "p95": 429.981930001668,
+        "max": 483.6360110057285
+      },
+      "fps": 10.3145742476454,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 1,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 62.82393239889643,
+        "std": 2.0404560274913024,
+        "min": 60.7365710020531,
+        "p50": 61.81954849307658,
+        "p95": 66.93966555903899,
+        "max": 67.0659689931199
+      },
+      "fps": 15.91750089202576,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 2,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 151.21593279982335,
+        "std": 8.045653678476668,
+        "min": 142.07743501174264,
+        "p50": 148.01437300047837,
+        "p95": 162.25437894900097,
+        "max": 162.93866299383808
+      },
+      "fps": 13.226119516437201,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 4,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 383.79623024811735,
+        "std": 21.805658898339605,
+        "min": 360.4113019973738,
+        "p50": 381.8775164982071,
+        "p95": 426.870578192029,
+        "max": 444.4651139929192
+      },
+      "fps": 10.422197209738282,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 1,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 10.202912280510645,
+        "std": 1.0687059692462482,
+        "min": 9.670158993685618,
+        "p50": 9.714578503917437,
+        "p95": 12.575213210220682,
+        "max": 12.596229003975168
+      },
+      "fps": 98.01123174509455,
+      "peak_mem_mib": 48.544921875
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 2,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 19.26016501878621,
+        "std": 0.2641323365458045,
+        "min": 19.023380998987705,
+        "p50": 19.168630497006234,
+        "p95": 19.900334255362395,
+        "max": 20.01319799455814
+      },
+      "fps": 103.84127020974202,
+      "peak_mem_mib": 96.193359375
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 4,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 37.5990820597508,
+        "std": 0.25262081107510564,
+        "min": 37.136817001737654,
+        "p50": 37.576406000880525,
+        "p95": 38.05738319570082,
+        "max": 38.30870699312072
+      },
+      "fps": 106.38557594686425,
+      "peak_mem_mib": 185.37841796875
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 8,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 73.58092436072184,
+        "std": 0.2809652833470873,
+        "min": 73.10536000295542,
+        "p50": 73.53509500535438,
+        "p95": 74.03132759354776,
+        "max": 74.19810100691393
+      },
+      "fps": 108.72383120360027,
+      "peak_mem_mib": 366.365234375
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 16,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 146.34941353957402,
+        "std": 0.430860277288185,
+        "min": 145.4867239954183,
+        "p50": 146.39930550038116,
+        "p95": 147.04179569307598,
+        "max": 147.2945540008368
+      },
+      "fps": 109.3273940293138,
+      "peak_mem_mib": 729.052734375
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 1,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 9.729057380754966,
+        "std": 0.018924046122241397,
+        "min": 9.685058001196012,
+        "p50": 9.725789495860226,
+        "p95": 9.758976248122053,
+        "max": 9.804832996451296
+      },
+      "fps": 102.78488047342577,
+      "peak_mem_mib": 47.810546875
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 2,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 19.379022440698463,
+        "std": 0.3726234352592656,
+        "min": 19.145181009662338,
+        "p50": 19.214426494727377,
+        "p95": 20.31830090127187,
+        "max": 20.741341009852476
+      },
+      "fps": 103.20438020649279,
+      "peak_mem_mib": 95.810546875
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 4,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 37.78720462025376,
+        "std": 0.26296028206755445,
+        "min": 37.40738700435031,
+        "p50": 37.738400998932775,
+        "p95": 38.34510360175045,
+        "max": 38.49510800500866
+      },
+      "fps": 105.8559382785362,
+      "peak_mem_mib": 185.34716796875
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 8,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 73.77937038050732,
+        "std": 0.2577770632200931,
+        "min": 73.24235700070858,
+        "p50": 73.76424700487405,
+        "p95": 74.24023709972971,
+        "max": 74.39121400238946
+      },
+      "fps": 108.43139428733345,
+      "peak_mem_mib": 366.333984375
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 16,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 146.82140557910316,
+        "std": 0.4012728647486269,
+        "min": 146.04226998926606,
+        "p50": 146.7976554922643,
+        "p95": 147.46719335162197,
+        "max": 147.6923130103387
+      },
+      "fps": 108.97593533375935,
+      "peak_mem_mib": 729.021484375
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 1,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 8.852898358600214,
+        "std": 0.1830919871281436,
+        "min": 8.647520997328684,
+        "p50": 8.80797299760161,
+        "p95": 9.138803052337607,
+        "max": 9.579990000929683
+      },
+      "fps": 112.9573569574017,
+      "peak_mem_mib": 28.21337890625
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 2,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 15.423158461635467,
+        "std": 0.21029505753926656,
+        "min": 15.206643001874909,
+        "p50": 15.348444998380728,
+        "p95": 15.818213254533475,
+        "max": 16.019937000237405
+      },
+      "fps": 129.67512490874847,
+      "peak_mem_mib": 55.40478515625
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 4,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 29.962146280449815,
+        "std": 0.23450835437627776,
+        "min": 29.524327997933142,
+        "p50": 29.97651050100103,
+        "p95": 30.31475205498282,
+        "max": 30.385582009330392
+      },
+      "fps": 133.50178463717015,
+      "peak_mem_mib": 109.25390625
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 8,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 58.212714179826435,
+        "std": 0.27504585304252316,
+        "min": 57.73853500431869,
+        "p50": 58.21967199881328,
+        "p95": 58.66802175587509,
+        "max": 58.69843500840943
+      },
+      "fps": 137.42702281991163,
+      "peak_mem_mib": 214.66259765625
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 16,
+      "params": 474655,
+      "oom": false,
+      "latency_ms": {
+        "mean": 109.14172525779577,
+        "std": 0.34167407880992473,
+        "min": 108.54569499497302,
+        "p50": 109.15964798914501,
+        "p95": 109.68012129233102,
+        "max": 109.76206899795216
+      },
+      "fps": 146.5983789628353,
+      "peak_mem_mib": 426.00634765625
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 1,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 8.11713090079138,
+        "std": 0.1539287360844461,
+        "min": 7.9800419916864485,
+        "p50": 8.07285701012006,
+        "p95": 8.367012497183168,
+        "max": 8.909203999792226
+      },
+      "fps": 123.19623919117836,
+      "peak_mem_mib": 27.83056640625
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 2,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 15.103499639662914,
+        "std": 0.2381038213030294,
+        "min": 14.877522000460885,
+        "p50": 15.00431550812209,
+        "p95": 15.604063948558178,
+        "max": 15.88900899514556
+      },
+      "fps": 132.4196409915389,
+      "peak_mem_mib": 55.37353515625
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 4,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 29.85962887876667,
+        "std": 0.2394273473543946,
+        "min": 29.459525001584552,
+        "p50": 29.846450495824683,
+        "p95": 30.313709497568198,
+        "max": 30.538399994838983
+      },
+      "fps": 133.96013782490175,
+      "peak_mem_mib": 110.87109375
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 8,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 58.340225660649594,
+        "std": 0.29542758906207234,
+        "min": 57.72708299627993,
+        "p50": 58.35148050391581,
+        "p95": 58.82000635319855,
+        "max": 58.98216999776196
+      },
+      "fps": 137.12665505502133,
+      "peak_mem_mib": 214.63134765625
+    },
+    {
+      "model": "twinlitenet_plus_medium",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 16,
+      "params": 474219,
+      "oom": false,
+      "latency_ms": {
+        "mean": 109.65061557944864,
+        "std": 0.34295047635481835,
+        "min": 108.71830000542104,
+        "p50": 109.69668050529435,
+        "p95": 110.10626625648001,
+        "max": 110.4352380061755
+      },
+      "fps": 145.91801345982424,
+      "peak_mem_mib": 426.56884765625
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 1,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 207.1485662498162,
+        "std": 9.618894160645151,
+        "min": 194.85017799888737,
+        "p50": 207.6675284988596,
+        "p95": 220.10096205340236,
+        "max": 227.38938199472614
+      },
+      "fps": 4.827453156465606,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 2,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 502.1189883489569,
+        "std": 17.5009644990944,
+        "min": 481.3478069991106,
+        "p50": 496.3932800019393,
+        "p95": 538.1468018596934,
+        "max": 541.4096309978049
+      },
+      "fps": 3.9831196318153634,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 4,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 1179.0907642476668,
+        "std": 73.02641814715675,
+        "min": 1076.7925110121723,
+        "p50": 1163.790621998487,
+        "p95": 1276.1591381931794,
+        "max": 1285.8524859911995
+      },
+      "fps": 3.3924445185118963,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 1,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 200.3702071517182,
+        "std": 6.677809466194722,
+        "min": 190.85781500325538,
+        "p50": 199.60001399886096,
+        "p95": 211.42636469521676,
+        "max": 213.25199300190434
+      },
+      "fps": 4.990761921221205,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 2,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 490.9646919972147,
+        "std": 8.713423869021,
+        "min": 478.2264809909975,
+        "p50": 489.5183394983178,
+        "p95": 504.22401170580997,
+        "max": 519.1451999999117
+      },
+      "fps": 4.073612690688858,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cpu",
+      "device_name": "x86_64",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 4,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 1114.0762569979415,
+        "std": 25.83737106330032,
+        "min": 1090.4249439918203,
+        "p50": 1102.0556214934913,
+        "p95": 1170.7085492511396,
+        "max": 1180.7515929976944
+      },
+      "fps": 3.590418496825923,
+      "peak_mem_mib": null
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 1,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 23.48144542047521,
+        "std": 0.2918739074666677,
+        "min": 23.229885002365336,
+        "p50": 23.372793999442365,
+        "p95": 24.161440701573156,
+        "max": 24.30932100105565
+      },
+      "fps": 42.586816190115194,
+      "peak_mem_mib": 100.689453125
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 2,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 47.600949180778116,
+        "std": 0.3059867397291944,
+        "min": 47.162956005195156,
+        "p50": 47.56203250144608,
+        "p95": 48.09026705115684,
+        "max": 48.593744009849615
+      },
+      "fps": 42.015968891805755,
+      "peak_mem_mib": 183.98681640625
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 4,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 97.17168400093215,
+        "std": 0.3069268545868723,
+        "min": 96.58916899934411,
+        "p50": 97.17798000201583,
+        "p95": 97.70090339807211,
+        "max": 97.84938700613566
+      },
+      "fps": 41.16425521617624,
+      "peak_mem_mib": 356.966796875
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 8,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 187.18576050101547,
+        "std": 0.4954743642795676,
+        "min": 186.13602500408888,
+        "p50": 187.19222700747196,
+        "p95": 188.03586895010085,
+        "max": 188.4497389983153
+      },
+      "fps": 42.73829365325361,
+      "peak_mem_mib": 703.65869140625
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": false,
+      "batch_size": 16,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 365.62640870019095,
+        "std": 0.6708277522802293,
+        "min": 363.9732070005266,
+        "p50": 365.6976189959096,
+        "p95": 366.6471763019217,
+        "max": 366.9858780049253
+      },
+      "fps": 43.76051515775437,
+      "peak_mem_mib": 1396.34619140625
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 1,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 23.70533438050188,
+        "std": 0.3151714070042837,
+        "min": 23.40821000689175,
+        "p50": 23.61824099352816,
+        "p95": 24.501682553818682,
+        "max": 24.89799101022072
+      },
+      "fps": 42.18459794528443,
+      "peak_mem_mib": 99.83251953125
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 2,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 47.99574206001125,
+        "std": 0.28464760181300014,
+        "min": 47.56071500014514,
+        "p50": 47.96783249912551,
+        "p95": 48.41418224677909,
+        "max": 48.72883899952285
+      },
+      "fps": 41.67036312303098,
+      "peak_mem_mib": 183.9541015625
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 4,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 97.91407321987208,
+        "std": 0.4233978489286658,
+        "min": 97.05593799299095,
+        "p50": 97.90430349676171,
+        "p95": 98.63898110415903,
+        "max": 98.80581899778917
+      },
+      "fps": 40.85214585055361,
+      "peak_mem_mib": 356.93408203125
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 8,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 188.12338507996174,
+        "std": 0.5753039231549808,
+        "min": 186.94906700693537,
+        "p50": 188.1936939971638,
+        "p95": 189.03850889546447,
+        "max": 189.86114900326356
+      },
+      "fps": 42.525281992983516,
+      "peak_mem_mib": 703.6259765625
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp32",
+      "fused": true,
+      "batch_size": 16,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 366.1807948196656,
+        "std": 0.7947020698712034,
+        "min": 364.05775100865867,
+        "p50": 366.31565450079506,
+        "p95": 367.4856320962135,
+        "max": 367.9085349867819
+      },
+      "fps": 43.694263124529996,
+      "peak_mem_mib": 1396.3134765625
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 1,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 16.490572479669936,
+        "std": 0.26086439232515146,
+        "min": 16.263013996649534,
+        "p50": 16.41694900172297,
+        "p95": 17.14352239650907,
+        "max": 17.46563200140372
+      },
+      "fps": 60.640708576541506,
+      "peak_mem_mib": 55.8916015625
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 2,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 32.361583299934864,
+        "std": 0.2766540776042922,
+        "min": 31.97733301203698,
+        "p50": 32.27170249738265,
+        "p95": 32.7735135484545,
+        "max": 33.41609600465745
+      },
+      "fps": 61.801673344085906,
+      "peak_mem_mib": 108.76904296875
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 4,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 63.81416585878469,
+        "std": 0.2238899545927559,
+        "min": 63.290130987297744,
+        "p50": 63.80620999698294,
+        "p95": 64.21824644639855,
+        "max": 64.35631299973466
+      },
+      "fps": 62.68200714010207,
+      "peak_mem_mib": 209.6455078125
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 8,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 124.61174655880313,
+        "std": 0.37939488068224625,
+        "min": 123.72364499606192,
+        "p50": 124.61918400367722,
+        "p95": 125.16238280004472,
+        "max": 125.69320999318734
+      },
+      "fps": 64.19940511968407,
+      "peak_mem_mib": 413.5546875
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": false,
+      "batch_size": 16,
+      "params": 1935532,
+      "oom": false,
+      "latency_ms": {
+        "mean": 240.52910064026946,
+        "std": 0.4419142381474027,
+        "min": 239.62825199123472,
+        "p50": 240.46395850018598,
+        "p95": 241.32169764998253,
+        "max": 241.58703698776662
+      },
+      "fps": 66.5200175671437,
+      "peak_mem_mib": 819.6611328125
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 1,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 16.02724963799119,
+        "std": 0.24597397039399171,
+        "min": 15.822221990674734,
+        "p50": 15.935821495077107,
+        "p95": 16.656840597715927,
+        "max": 16.84962000581436
+      },
+      "fps": 62.3937370782313,
+      "peak_mem_mib": 55.8603515625
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 2,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 32.119166000629775,
+        "std": 0.2739833583913156,
+        "min": 31.715928998892196,
+        "p50": 32.07273699808866,
+        "p95": 32.54361184881418,
+        "max": 33.07678599958308
+      },
+      "fps": 62.26811742125512,
+      "peak_mem_mib": 108.73779296875
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 4,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 63.78877891955199,
+        "std": 0.22371370889975975,
+        "min": 63.32792200555559,
+        "p50": 63.78986349591287,
+        "p95": 64.07599194935756,
+        "max": 64.32786800723989
+      },
+      "fps": 62.70695360142651,
+      "peak_mem_mib": 208.6142578125
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 8,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 125.14494552044198,
+        "std": 0.42373731324780994,
+        "min": 124.09263000881765,
+        "p50": 125.0526055082446,
+        "p95": 125.70987445433275,
+        "max": 125.8321819914272
+      },
+      "fps": 63.92587384756365,
+      "peak_mem_mib": 413.5234375
+    },
+    {
+      "model": "twinlitenet_plus_large",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "precision": "fp16",
+      "fused": true,
+      "batch_size": 16,
+      "params": 1934696,
+      "oom": false,
+      "latency_ms": {
+        "mean": 241.87490384007106,
+        "std": 0.4595470061322337,
+        "min": 241.09132000012323,
+        "p50": 241.8815499986522,
+        "p95": 242.60059899752378,
+        "max": 242.6621630002046
+      },
+      "fps": 66.1498970996151,
+      "peak_mem_mib": 819.6298828125
+    }
+  ]
+}
