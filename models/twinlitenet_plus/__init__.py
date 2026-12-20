@@ -9,6 +9,7 @@ from .blocks import (
     DilatedConv,
     StrideESP,
 )
+from .encoder import Encoder
 from .config import (
     LARGE,
     MEDIUM,
@@ -20,6 +21,7 @@ from .config import (
 )
 
 __all__ = [
+    "Encoder",
     "AvgDownsampler",
     "BatchnormRelu",
     "ConvBatchnormRelu",
