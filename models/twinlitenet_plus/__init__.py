@@ -1,5 +1,14 @@
 """TwinLiteNet+ architecture package."""
 
+from .blocks import (
+    AvgDownsampler,
+    BatchnormRelu,
+    ConvBatchnormRelu,
+    DepthwiseESP,
+    DepthwiseSeparableConv,
+    DilatedConv,
+    StrideESP,
+)
 from .config import (
     LARGE,
     MEDIUM,
@@ -11,6 +20,13 @@ from .config import (
 )
 
 __all__ = [
+    "AvgDownsampler",
+    "BatchnormRelu",
+    "ConvBatchnormRelu",
+    "DepthwiseESP",
+    "DepthwiseSeparableConv",
+    "DilatedConv",
+    "StrideESP",
     "LARGE",
     "MEDIUM",
     "NANO",
