@@ -12,6 +12,7 @@ from .blocks import (
 from .attention import GCN, PCAA, patch_recover, patch_split
 from .decoder import TwinLiteNetPlusDecoder, UCB, USB
 from .encoder import Encoder
+from .model import TwinLiteNetPlus
 from .config import (
     LARGE,
     MEDIUM,
@@ -23,6 +24,7 @@ from .config import (
 )
 
 __all__ = [
+    "TwinLiteNetPlus",
     "TwinLiteNetPlusDecoder",
     "UCB",
     "USB",
