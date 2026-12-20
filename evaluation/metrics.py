@@ -48,7 +48,7 @@ class ConfusionMatrix:
              or one-hot (B, C, H, W) (no ignore support; argmax is taken)
     """
 
-    def __init__(self, num_classes: int = 2, ignore_index: Optional[int] = 255):
+    def __init__(self, num_classes: int = 2, ignore_index: Optional[int] = None):
         if num_classes < 2:
             raise ValueError("num_classes must be >= 2")
         self.num_classes = num_classes
@@ -158,7 +158,7 @@ class MultiTaskSegmentationMetrics:
 
     TASKS = ("drivable", "lane")
 
-    def __init__(self, num_classes: int = 2, ignore_index: Optional[int] = 255):
+    def __init__(self, num_classes: int = 2, ignore_index: Optional[int] = None):
         self.cms = {t: ConfusionMatrix(num_classes, ignore_index) for t in self.TASKS}
 
     def reset(self) -> None:
