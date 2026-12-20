@@ -45,6 +45,8 @@ class TwinLiteNetPlus(nn.Module):
 
     def forward(self, x):
         h, w = x.shape[-2:]
+        if not torch.isfinite(x).all():
+            raise ValueError("Input tensor contains NaN or Inf values")
         if h % 8 or w % 8:
             raise ValueError(
                 f"Input H and W must be divisible by 8, got {h}x{w}"
