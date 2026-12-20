@@ -22,6 +22,14 @@ def test_paper_input_resolution():
     assert ll.shape == (1, 2, 384, 640)
 
 
+@pytest.mark.parametrize("h,w", [(72, 72), (40, 40), (24, 56)])
+def test_model_supports_other_sizes_divisible_by_eight(h, w):
+    model = TwinLiteNetPlus("nano").eval()
+    da, ll = model(torch.randn(1, 3, h, w))
+    assert da.shape == (1, 2, h, w)
+    assert ll.shape == (1, 2, h, w)
+
+
 @pytest.mark.parametrize("h,w", [(63, 64), (64, 65), (100, 100)])
 def test_model_rejects_sizes_not_divisible_by_eight(h, w):
     with pytest.raises(ValueError, match="divisible by 8"):

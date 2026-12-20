@@ -89,10 +89,16 @@ class PCAA(nn.Module):
                 f"PCAA expected {self.feat_in} channels, received {channels}"
             )
 
+        residual = x
+        bin_h, bin_w = self.bin_size
+        pad_h = (-height) % bin_h
+        pad_w = (-width) % bin_w
+        if pad_h or pad_w:
+            x = F.pad(x, (0, pad_w, 0, pad_h), mode="replicate")
+
         cam = self.conv_cam(x)
         cls_score = self.sigmoid(self.pool_cam(cam))
 
-        residual = x
         cam_patches = patch_split(cam, self.bin_size)
         x_patches = patch_split(x, self.bin_size)
 
@@ -135,4 +141,5 @@ class PCAA(nn.Module):
             self.feat_inner,
         )
         out = patch_recover(out, self.bin_size)
-        return residual + self.conv_out(out)
+        out = self.conv_out(out)[..., :height, :width]
+        return residual + out

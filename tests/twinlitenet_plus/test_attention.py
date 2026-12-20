@@ -33,9 +33,15 @@ def test_pcaa_rejects_wrong_input_channels():
         PCAA(16)(torch.randn(1, 32, 48, 80))
 
 
-def test_pcaa_rejects_patch_incompatible_size():
-    with pytest.raises(ValueError, match="must be divisible"):
-        PCAA(16)(torch.randn(1, 16, 7, 20))
+@pytest.mark.parametrize("h,w", [(9, 9), (5, 5), (3, 7)])
+def test_pcaa_pads_and_crops_patch_incompatible_size(h, w):
+    x = torch.randn(1, 16, h, w, requires_grad=True)
+    out = PCAA(16)(x)
+    assert out.shape == x.shape
+    assert torch.isfinite(out).all()
+    out.mean().backward()
+    assert x.grad is not None
+    assert torch.isfinite(x.grad).all()
 
 
 def test_gcn_preserves_local_feature_shape():
