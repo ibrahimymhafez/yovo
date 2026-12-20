@@ -10,6 +10,7 @@ from .blocks import (
     StrideESP,
 )
 from .attention import GCN, PCAA, patch_recover, patch_split
+from .decoder import TwinLiteNetPlusDecoder, UCB, USB
 from .encoder import Encoder
 from .config import (
     LARGE,
@@ -22,6 +23,9 @@ from .config import (
 )
 
 __all__ = [
+    "TwinLiteNetPlusDecoder",
+    "UCB",
+    "USB",
     "GCN",
     "PCAA",
     "patch_recover",
