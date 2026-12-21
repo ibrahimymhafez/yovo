@@ -7,3 +7,19 @@ venv/
 .DS_Store
 *.pt
 *.pth
+
+# BDD100K dataset and media files (never commit images, masks, or videos)
+data/bdd100k/
+data/raw/
+data/processed/
+data/**/*
+!data/README.md
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+*.mp4
+*.avi
+*.mov
+*.mkv
