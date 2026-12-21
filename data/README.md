@@ -8,12 +8,24 @@ This project uses the **BDD100K** dataset for drivable area segmentation and lan
 
 ## 1. Download Instructions
 
-1. Register and sign in at the official BDD100K portal: https://bdd-data.berkeley.edu
-2. Download the **100K Images** (`bdd100k_images_100k.zip`) and the **Drivable Area** and **Lane** segmentation labels (100K scale, `train` and `val` splits).
-   - Reference repositories:
-     - TwinLiteNet: https://github.com/chequanghuy/TwinLiteNet
-     - TwinLiteNet+: https://github.com/chequanghuy/TwinLiteNetPlus
+1. Download from the official BDD100K portal (https://bdd-data.berkeley.edu) or its Berkeley mirror (`http://128.32.162.150/bdd100k/`).
+2. Download **only these three archives**:
+   - `bdd100k_images_100k.zip` (~5 GB) — 100K RGB driving images (`train/`, `val/`).
+   - `bdd100k_drivable_maps.zip` (~451 MB) — drivable area segmentation masks (`train/`, `val/`).
+   - `bdd100k_labels.zip` (~181 MB) — JSON annotations containing lane line polylines (used to generate lane PNG masks if you don't use pre-rendered lane masks).
+   - **Skip** `bdd100k_videos.zip` (1.8 TB), `bdd100k_info.zip` (5 GB), `bdd100k_images_10k.zip` (1 GB), `bdd100k_seg_maps.zip` (160 MB), and `bdd100k_det_20_labels.zip` (220 MB).
 3. Extract the files into `data/bdd100k/` (or any directory pointed to by `BDD100K_ROOT`).
+4. If using `bdd100k_labels.zip` for lane line masks, rasterize the JSON labels to PNGs:
+
+```bash
+python scripts/prepare_bdd100k_lanes.py \
+  --labels-dir data/bdd100k/labels \
+  --out-dir data/bdd100k/lane_line_annotations
+```
+
+Reference repositories:
+- TwinLiteNet: https://github.com/chequanghuy/TwinLiteNet
+- TwinLiteNet+: https://github.com/chequanghuy/TwinLiteNetPlus
 
 ---
 
