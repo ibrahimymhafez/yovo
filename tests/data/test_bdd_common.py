@@ -9,6 +9,13 @@ import pytest
 from models.bdd_common import (
     BDD100K_ROOT_ENV,
     DEFAULT_BDD100K_ROOT,
+    AugmentationConfig,
+    apply_affine,
+    apply_augmentations,
+    apply_gaussian_blur,
+    apply_horizontal_flip,
+    apply_hsv_jitter,
+    apply_random_crop,
     get_bdd100k_root,
     index_bdd100k_split,
     mask_to_target,
@@ -132,3 +139,101 @@ def test_read_mask_roundtrip(tmp_path: Path) -> None:
     assert loaded.shape == (20, 40)
     assert loaded.dtype == np.uint8
     assert np.array_equal(loaded, raw)
+
+
+def _make_sample_pair() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Create a synthetic image + asymmetric drivable/lane masks."""
+    img = np.zeros((100, 200, 3), dtype=np.uint8)
+    img[:, :100, 0] = 200
+    img[20:80, 30:140, 1] = 180
+    img[50:, 120:, 2] = 220
+
+    da = np.zeros((100, 200), dtype=np.uint8)
+    da[50:90, 20:90] = 255
+    ll = np.zeros((100, 200), dtype=np.uint8)
+    ll[40:95, 130:140] = 255
+    return img, da, ll
+
+
+def test_apply_horizontal_flip_consistency() -> None:
+    img, da, ll = _make_sample_pair()
+    f_img, (f_da, f_ll) = apply_horizontal_flip(img, [da, ll])
+
+    assert f_img.shape == img.shape
+    assert np.array_equal(f_img, img[:, ::-1])
+    assert np.array_equal(f_da, da[:, ::-1])
+    assert np.array_equal(f_ll, ll[:, ::-1])
+
+
+def test_apply_affine_consistency_and_binary_masks() -> None:
+    img, da, ll = _make_sample_pair()
+    # Encode the mask into channel 0 so we can verify image and mask stay aligned.
+    probe = np.stack([da, da, da], axis=-1)
+    aug_probe, (aug_da, aug_ll) = apply_affine(
+        probe,
+        [da, ll],
+        degrees=10.0,
+        translate=0.1,
+        scale=0.25,
+        border_value=(0, 0, 0),
+        rng=np.random.default_rng(42),
+    )
+
+    assert aug_probe.shape == probe.shape
+    assert aug_da.shape == da.shape
+    assert set(np.unique(aug_da)).issubset({0, 255})
+    assert set(np.unique(aug_ll)).issubset({0, 255})
+    # Image and mask foregrounds should have very high overlap after the same transform.
+    img_fg = aug_probe[:, :, 0] > 127
+    mask_fg = aug_da > 127
+    iou = (img_fg & mask_fg).sum() / max(1, (img_fg | mask_fg).sum())
+    assert iou > 0.95
+
+
+def test_apply_random_crop_consistency_and_shape() -> None:
+    img, da, ll = _make_sample_pair()
+    aug_img, (aug_da, aug_ll) = apply_random_crop(
+        img, [da, ll], min_ratio=0.8, rng=np.random.default_rng(7)
+    )
+    assert aug_img.shape == img.shape
+    assert aug_da.shape == da.shape
+    assert aug_ll.shape == ll.shape
+    assert set(np.unique(aug_da)).issubset({0, 255})
+    assert set(np.unique(aug_ll)).issubset({0, 255})
+
+
+def test_hsv_and_blur_modify_image_only() -> None:
+    img, da, ll = _make_sample_pair()
+    da_copy, ll_copy = da.copy(), ll.copy()
+
+    hsv_img = apply_hsv_jitter(img, rng=np.random.default_rng(123))
+    blur_img = apply_gaussian_blur(img, rng=np.random.default_rng(123))
+
+    assert hsv_img.shape == img.shape and hsv_img.dtype == np.uint8
+    assert blur_img.shape == img.shape and blur_img.dtype == np.uint8
+    assert not np.array_equal(hsv_img, img)
+    assert not np.array_equal(blur_img, img)
+
+    # Full pipeline with only photometric transforms leaves masks identical.
+    photo_only = AugmentationConfig(
+        affine_prob=0.0, hflip_prob=0.0, crop_prob=0.0, hsv_prob=1.0, blur_prob=1.0
+    )
+    aug_img, (aug_da, aug_ll) = apply_augmentations(
+        img, [da, ll], config=photo_only, rng=np.random.default_rng(99)
+    )
+    assert not np.array_equal(aug_img, img)
+    assert np.array_equal(aug_da, da_copy)
+    assert np.array_equal(aug_ll, ll_copy)
+
+
+def test_apply_augmentations_deterministic_with_seed() -> None:
+    img, da, ll = _make_sample_pair()
+    cfg = AugmentationConfig(
+        affine_prob=1.0, hflip_prob=0.5, crop_prob=1.0, hsv_prob=1.0, blur_prob=1.0
+    )
+    out1 = apply_augmentations(img, [da, ll], config=cfg, rng=np.random.default_rng(2026))
+    out2 = apply_augmentations(img, [da, ll], config=cfg, rng=np.random.default_rng(2026))
+
+    assert np.array_equal(out1[0], out2[0])
+    assert np.array_equal(out1[1][0], out2[1][0])
+    assert np.array_equal(out1[1][1], out2[1][1])

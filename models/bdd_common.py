@@ -9,7 +9,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Union
+from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 import cv2
 import numpy as np
@@ -214,3 +214,248 @@ def mask_to_target(
     fg = (resized > foreground_threshold).astype(np.float32)
     bg = 1.0 - fg
     return np.stack([bg, fg], axis=0)
+
+
+# ---------------------------------------------------------------------------
+# Augmentations (geometric: image + masks; photometric: image only)
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class AugmentationConfig:
+    """Hyperparameters controlling training-time data augmentations.
+
+    Defaults match the YOLOv5/YOLOP-derived reference pipelines used by
+    TwinLiteNet and TwinLiteNet+.
+    """
+
+    # Geometric (applied identically to image and masks)
+    affine_prob: float = 0.5
+    degrees: float = 10.0
+    translate: float = 0.1
+    scale: float = 0.25
+    shear: float = 0.0
+    hflip_prob: float = 0.5
+    crop_prob: float = 0.5
+    crop_min_ratio: float = 0.8
+
+    # Photometric (applied to image only)
+    hsv_prob: float = 0.5
+    h_gain: float = 0.015
+    s_gain: float = 0.7
+    v_gain: float = 0.4
+    blur_prob: float = 0.1
+    blur_kernel_choices: Tuple[int, ...] = (3, 5)
+
+
+def _ensure_rng(rng: Optional[np.random.Generator]) -> np.random.Generator:
+    return rng if rng is not None else np.random.default_rng()
+
+
+def apply_affine(
+    image: np.ndarray,
+    masks: Sequence[np.ndarray],
+    degrees: float = 10.0,
+    translate: float = 0.1,
+    scale: float = 0.25,
+    shear: float = 0.0,
+    border_value: Tuple[int, int, int] = (114, 114, 114),
+    rng: Optional[np.random.Generator] = None,
+) -> Tuple[np.ndarray, List[np.ndarray]]:
+    """Apply the same random affine transform to ``image`` and every mask.
+
+    Uses bilinear interpolation for the image and nearest-neighbor interpolation
+    for masks so label values are preserved cleanly.
+    """
+    gen = _ensure_rng(rng)
+    height, width = image.shape[:2]
+
+    # Center -> scale/rotate -> shear -> translate -> recenter
+    c_mat = np.eye(3, dtype=np.float64)
+    c_mat[0, 2] = -width / 2.0
+    c_mat[1, 2] = -height / 2.0
+
+    angle = float(gen.uniform(-degrees, degrees))
+    s_factor = float(gen.uniform(1.0 - scale, 1.0 + scale))
+    r_mat = np.eye(3, dtype=np.float64)
+    r_mat[:2] = cv2.getRotationMatrix2D(center=(0.0, 0.0), angle=angle, scale=s_factor)
+
+    sh_mat = np.eye(3, dtype=np.float64)
+    if shear != 0.0:
+        sh_mat[0, 1] = np.tan(np.deg2rad(float(gen.uniform(-shear, shear))))
+        sh_mat[1, 0] = np.tan(np.deg2rad(float(gen.uniform(-shear, shear))))
+
+    t_mat = np.eye(3, dtype=np.float64)
+    t_mat[0, 2] = float(gen.uniform(0.5 - translate, 0.5 + translate)) * width
+    t_mat[1, 2] = float(gen.uniform(0.5 - translate, 0.5 + translate)) * height
+
+    matrix = (t_mat @ sh_mat @ r_mat @ c_mat)[:2]
+
+    aug_img = cv2.warpAffine(
+        image,
+        matrix,
+        dsize=(width, height),
+        flags=cv2.INTER_LINEAR,
+        borderMode=cv2.BORDER_CONSTANT,
+        borderValue=border_value,
+    )
+    aug_masks = [
+        cv2.warpAffine(
+            mask,
+            matrix,
+            dsize=(width, height),
+            flags=cv2.INTER_NEAREST,
+            borderMode=cv2.BORDER_CONSTANT,
+            borderValue=0,
+        )
+        for mask in masks
+    ]
+    return aug_img, aug_masks
+
+
+def apply_horizontal_flip(
+    image: np.ndarray,
+    masks: Sequence[np.ndarray],
+) -> Tuple[np.ndarray, List[np.ndarray]]:
+    """Flip ``image`` and every mask horizontally."""
+    return np.ascontiguousarray(image[:, ::-1]), [np.ascontiguousarray(m[:, ::-1]) for m in masks]
+
+
+def apply_random_crop(
+    image: np.ndarray,
+    masks: Sequence[np.ndarray],
+    min_ratio: float = 0.8,
+    rng: Optional[np.random.Generator] = None,
+) -> Tuple[np.ndarray, List[np.ndarray]]:
+    """Crop the same random rectangle from ``image`` and masks, then resize back."""
+    if not (0.0 < min_ratio <= 1.0):
+        raise ValueError(f"min_ratio must be in (0, 1], got {min_ratio}")
+
+    gen = _ensure_rng(rng)
+    height, width = image.shape[:2]
+    crop_ratio = float(gen.uniform(min_ratio, 1.0))
+    crop_h = max(1, int(round(height * crop_ratio)))
+    crop_w = max(1, int(round(width * crop_ratio)))
+
+    top = int(gen.integers(0, height - crop_h + 1)) if crop_h < height else 0
+    left = int(gen.integers(0, width - crop_w + 1)) if crop_w < width else 0
+
+    cropped_img = image[top : top + crop_h, left : left + crop_w]
+    aug_img = cv2.resize(cropped_img, (width, height), interpolation=cv2.INTER_LINEAR)
+
+    aug_masks = [
+        cv2.resize(
+            m[top : top + crop_h, left : left + crop_w],
+            (width, height),
+            interpolation=cv2.INTER_NEAREST,
+        )
+        for m in masks
+    ]
+    return aug_img, aug_masks
+
+
+def apply_hsv_jitter(
+    image: np.ndarray,
+    h_gain: float = 0.015,
+    s_gain: float = 0.7,
+    v_gain: float = 0.4,
+    rng: Optional[np.random.Generator] = None,
+    color_order: str = "RGB",
+) -> np.ndarray:
+    """Apply YOLOv5-style HSV gain jitter to ``image`` only (uint8)."""
+    if h_gain == 0.0 and s_gain == 0.0 and v_gain == 0.0:
+        return image
+
+    gen = _ensure_rng(rng)
+    gains = gen.uniform(-1.0, 1.0, 3) * np.array([h_gain, s_gain, v_gain], dtype=np.float64) + 1.0
+
+    order = color_order.upper()
+    if order == "RGB":
+        to_hsv, from_hsv = cv2.COLOR_RGB2HSV, cv2.COLOR_HSV2RGB
+    elif order == "BGR":
+        to_hsv, from_hsv = cv2.COLOR_BGR2HSV, cv2.COLOR_HSV2BGR
+    else:
+        raise ValueError(f"Unsupported color_order {color_order!r}; expected 'RGB' or 'BGR'.")
+
+    hue, sat, val = cv2.split(cv2.cvtColor(image, to_hsv))
+    x = np.arange(0, 256, dtype=gains.dtype)
+    lut_hue = ((x * gains[0]) % 180).astype(np.uint8)
+    lut_sat = np.clip(x * gains[1], 0, 255).astype(np.uint8)
+    lut_val = np.clip(x * gains[2], 0, 255).astype(np.uint8)
+
+    hsv = cv2.merge((cv2.LUT(hue, lut_hue), cv2.LUT(sat, lut_sat), cv2.LUT(val, lut_val)))
+    return cv2.cvtColor(hsv, from_hsv)
+
+
+def apply_gaussian_blur(
+    image: np.ndarray,
+    kernel_choices: Tuple[int, ...] = (3, 5),
+    rng: Optional[np.random.Generator] = None,
+) -> np.ndarray:
+    """Apply random Gaussian blur to ``image`` only."""
+    gen = _ensure_rng(rng)
+    k = int(gen.choice(kernel_choices))
+    if k % 2 == 0 or k < 1:
+        raise ValueError(f"Blur kernel size must be a positive odd integer, got {k}")
+    return cv2.GaussianBlur(image, (k, k), 0)
+
+
+def apply_augmentations(
+    image: np.ndarray,
+    masks: Sequence[np.ndarray],
+    config: Optional[AugmentationConfig] = None,
+    rng: Optional[np.random.Generator] = None,
+    color_order: str = "RGB",
+) -> Tuple[np.ndarray, List[np.ndarray]]:
+    """Run the full training augmentation pipeline on ``image`` and ``masks``.
+
+    Geometric transforms (affine, horizontal flip, random crop) are applied
+    identically to ``image`` and all masks. Photometric transforms (HSV jitter,
+    Gaussian blur) are applied to ``image`` only.
+    """
+    cfg = config if config is not None else AugmentationConfig()
+    gen = _ensure_rng(rng)
+
+    aug_img = image
+    aug_masks = list(masks)
+
+    if gen.random() < cfg.affine_prob:
+        aug_img, aug_masks = apply_affine(
+            aug_img,
+            aug_masks,
+            degrees=cfg.degrees,
+            translate=cfg.translate,
+            scale=cfg.scale,
+            shear=cfg.shear,
+            rng=gen,
+        )
+
+    if gen.random() < cfg.hflip_prob:
+        aug_img, aug_masks = apply_horizontal_flip(aug_img, aug_masks)
+
+    if gen.random() < cfg.crop_prob:
+        aug_img, aug_masks = apply_random_crop(
+            aug_img,
+            aug_masks,
+            min_ratio=cfg.crop_min_ratio,
+            rng=gen,
+        )
+
+    if gen.random() < cfg.hsv_prob:
+        aug_img = apply_hsv_jitter(
+            aug_img,
+            h_gain=cfg.h_gain,
+            s_gain=cfg.s_gain,
+            v_gain=cfg.v_gain,
+            rng=gen,
+            color_order=color_order,
+        )
+
+    if gen.random() < cfg.blur_prob:
+        aug_img = apply_gaussian_blur(
+            aug_img,
+            kernel_choices=cfg.blur_kernel_choices,
+            rng=gen,
+        )
+
+    return aug_img, aug_masks
