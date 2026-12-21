@@ -55,6 +55,19 @@ def _write_synthetic_split(
             cv2.imwrite(str(ll_dir / f"{stem}.png"), mask)
 
 
+def test_mask_to_target_merges_bdd100k_drivable_ids() -> None:
+    mask = np.zeros((36, 64), dtype=np.uint8)
+    mask[10:20, :] = 1  # direct drivable
+    mask[20:30, :] = 2  # alternative drivable
+
+    target = mask_to_target(mask, width=64, height=36)
+    assert target.shape == (2, 36, 64)
+    assert target.dtype == np.float32
+    assert (target[1, 10:30, :] == 1.0).all()
+    assert (target[1, :10, :] == 0.0).all()
+    assert (target[0] + target[1] == 1.0).all()
+
+
 def test_get_bdd100k_root_priority(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.delenv(BDD100K_ROOT_ENV, raising=False)
     assert get_bdd100k_root() == DEFAULT_BDD100K_ROOT
@@ -108,7 +121,7 @@ def test_index_bdd100k_split_missing_dir(tmp_path: Path) -> None:
 
 
 def test_mask_to_target_shape_and_threshold() -> None:
-    # Synthetic mask with values 0, 1 (background), and 2, 255 (foreground).
+    # BDD100K drivable IDs: 0 = background, 1 = direct drivable, 2 = alternative drivable.
     mask = np.zeros((72, 128), dtype=np.uint8)
     mask[:, :32] = 0
     mask[:, 32:64] = 1
@@ -121,12 +134,16 @@ def test_mask_to_target_shape_and_threshold() -> None:
     assert set(np.unique(target)).issubset({0.0, 1.0})
     # Background + foreground must sum to 1 everywhere.
     assert np.allclose(target[0] + target[1], 1.0)
-    # Left quarter (0) and second quarter (1) stay background far from transition.
+    # Left quarter (0) stays background; 1, 2, and 255 are foreground.
     assert target[1, 180, 50] == 0.0
-    assert target[1, 180, 200] == 0.0
-    # Third quarter (2) and right quarter (255) are foreground.
+    assert target[1, 180, 200] == 1.0
     assert target[1, 180, 400] == 1.0
     assert target[1, 180, 580] == 1.0
+
+    # Explicit foreground_threshold=1 still excludes value 1 when requested.
+    strict = mask_to_target(mask, foreground_threshold=1)
+    assert strict[1, 180, 200] == 0.0
+    assert strict[1, 180, 400] == 1.0
 
 
 def test_read_mask_roundtrip(tmp_path: Path) -> None:

@@ -111,10 +111,13 @@ def build_dataloaders(config: TrainConfig) -> Tuple[DataLoader, DataLoader]:
         )
         return train_loader, val_loader
 
-    raise NotImplementedError(
-        "BDD100K DataLoader is owned by Member 5 (models/twinlitenet/DataSet.py). "
-        "Pass --synthetic to smoke-test the training pipeline, or pass custom "
-        "train_loader / val_loader to train()."
+    from models.twinlitenet.DataSet import build_twinlitenet_dataloaders
+
+    return build_twinlitenet_dataloaders(
+        batch_size=config.batch_size,
+        num_workers=config.num_workers,
+        pin_memory=config.pin_memory,
+        seed=config.seed,
     )
 
 
@@ -151,6 +154,8 @@ def train_one_epoch(
     for step, batch in enumerate(train_loader):
         images, (da_targets, ll_targets) = unpack_batch(batch)
         images = images.to(device, non_blocking=True)
+        if not images.is_floating_point():
+            images = images.float() / 255.0
         da_targets = da_targets.to(device, non_blocking=True)
         ll_targets = ll_targets.to(device, non_blocking=True)
         batch_size = images.shape[0]

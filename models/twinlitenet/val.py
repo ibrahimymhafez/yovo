@@ -97,6 +97,8 @@ def validate(
     for batch in val_loader:
         images, (da_targets, ll_targets) = unpack_batch(batch)
         images = images.to(device, non_blocking=True)
+        if not images.is_floating_point():
+            images = images.float() / 255.0
         da_targets = da_targets.to(device, non_blocking=True)
         ll_targets = ll_targets.to(device, non_blocking=True)
         batch_size = images.shape[0]

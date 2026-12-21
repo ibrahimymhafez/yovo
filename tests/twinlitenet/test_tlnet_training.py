@@ -119,6 +119,7 @@ def test_unpack_batch_supports_multiple_formats():
 
     for batch in [
         (img, (da, ll)),
+        (["a.jpg", "b.jpg"], img, (da, ll)),
         (img, da, ll),
         {"image": img, "da": da, "ll": ll},
         {"images": img, "drivable_area": da, "lane_line": ll},
@@ -175,6 +176,27 @@ def test_validate_runs_on_synthetic_loader():
     assert 0.0 <= metrics["da_miou"] <= 1.0
     assert 0.0 <= metrics["ll_iou"] <= 1.0
     assert metrics["score"] == pytest.approx(0.5 * (metrics["da_miou"] + metrics["ll_iou"]))
+
+
+def test_train_and_validate_accept_uint8_images(tmp_path):
+    """Ensure uint8 images from TwinLiteNetDataset (0..255) work end-to-end."""
+    ds = SyntheticDrivingDataset(size=4, height=64, width=96, seed=0)
+    ds.images = (ds.images.clamp(-1, 1) * 127 + 127).to(torch.uint8)
+    loader = DataLoader(ds, batch_size=2, shuffle=False)
+    cfg = TrainConfig(
+        img_height=64,
+        img_width=96,
+        model_p=1,
+        model_q=1,
+        max_epochs=1,
+        batch_size=2,
+        amp=False,
+        device="cpu",
+        save_dir=str(tmp_path / "uint8_run"),
+    )
+    summary = train(cfg, train_loader=loader, val_loader=loader)
+    assert summary["epoch"] == 0
+    assert summary["train_loss"] > 0.0
 
 
 def test_train_smoke_and_resume(tmp_path):

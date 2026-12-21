@@ -70,6 +70,7 @@ def unpack_batch(
 
     Supports:
       - ``(images, (da_mask, ll_mask))``
+      - ``(names, images, (da_mask, ll_mask))``  (``TwinLiteNetDataset`` format)
       - ``(images, da_mask, ll_mask)``
       - ``{"image": ..., "da": ..., "ll": ...}``
         (also accepts keys ``images`` / ``drivable_area`` / ``lane_line``)
@@ -85,6 +86,9 @@ def unpack_batch(
     if isinstance(batch, (list, tuple)):
         if len(batch) == 2 and isinstance(batch[1], (list, tuple)) and len(batch[1]) == 2:
             images, (da_mask, ll_mask) = batch
+            return images, (da_mask, ll_mask)
+        if len(batch) == 3 and isinstance(batch[2], (list, tuple)) and len(batch[2]) == 2:
+            _, images, (da_mask, ll_mask) = batch
             return images, (da_mask, ll_mask)
         if len(batch) == 3:
             images, da_mask, ll_mask = batch
