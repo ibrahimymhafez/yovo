@@ -1,0 +1,2 @@
+python3 -m models.twinlitenet.train --resume /kaggle/working/after_n_epoch/last.pth --max-epochs 30 --batch-size 32 --val-interval 5 --save-dir /kaggle/working/checkpoints/twinlitenet
+# Keep the same --max-epochs: the poly LR schedule is computed from it

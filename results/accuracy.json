@@ -1,0 +1,9 @@
+{
+  "twinlitenet": {
+    "drivable_mIoU": 0.877787172794342,
+    "drivable_IoU": 0.8028568029403687,
+    "lane_IoU": 0.4343574047088623,
+    "lane_mIoU": 0.7019029855728149,
+    "epochs_trained": 30
+  }
+}
