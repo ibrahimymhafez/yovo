@@ -154,7 +154,7 @@ def build_scheduler(
     hyp: Mapping[str, Any],
 ) -> torch.optim.lr_scheduler.LambdaLR:
     """Create warmup + polynomial or cosine LR scheduler (stepped per epoch)."""
-    epochs = max(int(hyp.get("epochs", 100)), 1)
+    epochs = max(int(hyp.get("epochs", 30)), 1)
     warmup = max(int(hyp.get("warmup_epochs", 3)), 0)
     lr = float(hyp.get("lr", 5e-4))
     min_lr = float(hyp.get("min_lr", 1e-6))

@@ -57,7 +57,9 @@ def train_one_epoch(
         "train_ll_tversky": AverageMeter(),
     }
 
-    for batch in train_loader:
+    import time
+    _t0, _nb = time.perf_counter(), len(train_loader)
+    for _step, batch in enumerate(train_loader, 1):
         images, (da_targets, ll_targets) = unpack_batch(batch, single_task=False)
         images = images.to(device, non_blocking=True)
         da_targets = da_targets.to(device, non_blocking=True)
@@ -92,6 +94,10 @@ def train_one_epoch(
         meters["train_da_tversky"].update(parts["da_tversky"], bs)
         meters["train_ll_focal"].update(parts["ll_focal"], bs)
         meters["train_ll_tversky"].update(parts["ll_tversky"], bs)
+        if _step == 1 or _step % 100 == 0 or _step == _nb:
+            _el = time.perf_counter() - _t0
+            _eta = (_el / _step) * (_nb - _step) / 60.0
+            print(f"  [{_step}/{_nb}] loss={meters['train_loss'].avg:.4f} | {_el:.0f}s | ETA {_eta:.1f}m", flush=True)
 
     return {k: m.avg for k, m in meters.items()}
 
@@ -135,11 +141,12 @@ def fit(
             resume_path, model, optimizer, scheduler, ema, device=device
         )
 
-    epochs = int(hyp.get("epochs", 100))
+    epochs = int(hyp.get("epochs", 30))
     history = []
 
     for epoch in range(start_epoch, epochs):
         lr_now = optimizer.param_groups[0]["lr"]
+        print(f"\n=== Epoch [{epoch + 1}/{epochs}] ===", flush=True)
         train_metrics = train_one_epoch(
             model=model,
             train_loader=train_loader,

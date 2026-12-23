@@ -82,9 +82,9 @@ def validate(
 
     da_stats = da_cm.compute()
     ll_stats = ll_cm.compute()
-    da_miou = _safe_float(da_stats["miou"])
-    ll_iou = _safe_float(ll_stats["iou_per_class"][1])
-    ll_miou = _safe_float(ll_stats["miou"])
+    da_miou = _safe_float(da_stats["mIoU"])
+    ll_iou = _safe_float(ll_stats["iou"][1])
+    ll_miou = _safe_float(ll_stats["mIoU"])
     combined = 0.5 * (da_miou + ll_iou)
 
     results = {k: m.avg for k, m in meters.items()}
@@ -138,8 +138,8 @@ def validate_singletask(
         cm.update(out.detach().cpu(), targets.detach().cpu())
 
     stats = cm.compute()
-    miou = _safe_float(stats["miou"])
-    fg_iou = _safe_float(stats["iou_per_class"][1])
+    miou = _safe_float(stats["mIoU"])
+    fg_iou = _safe_float(stats["iou"][1])
     score = miou if task == "DA" else fg_iou
     return {
         "val_loss": loss_m.avg,

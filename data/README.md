@@ -87,4 +87,4 @@ data/bdd100k/
 
 - Every image `<stem>.jpg` (or `.png`) in `images/<split>/` must have matching mask files with the same `<stem>` (typically `.png`) in the drivable area and lane annotation directories.
 - Missing masks raise a clear `FileNotFoundError` listing the expected path.
-- Raw BDD100K segmentation masks are resized to `640×360` (bilinear), binarized with `foreground = value > 1`, and converted to a 2-channel `[2, 360, 640]` target (channel `0`: background, channel `1`: foreground).
+- Raw BDD100K segmentation masks are resized to `640×360` (bilinear), binarized with `foreground = value > 0` (capturing both direct `1` and alternative `2` drivable area classes as well as binary `255` lane masks), and converted to a 2-channel `[2, 360, 640]` target (channel `0`: background, channel `1`: foreground).

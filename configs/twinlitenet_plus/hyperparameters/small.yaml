@@ -1,6 +1,6 @@
 # TwinLiteNet+ Small training hyperparameters
 model: small
-epochs: 100
+epochs: 30
 batch_size: 32
 num_workers: 4
 seed: 42

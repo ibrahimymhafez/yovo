@@ -60,7 +60,7 @@ class _DummySingleTaskDataset(Dataset):
 def test_load_hyperparameters(name):
     hyp = load_hyperparameters(name)
     assert hyp["model"] == name
-    assert hyp["epochs"] == 100
+    assert hyp["epochs"] == 30
     assert hyp["ema"] is True
 
 

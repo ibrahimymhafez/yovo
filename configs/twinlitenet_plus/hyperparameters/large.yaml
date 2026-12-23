@@ -1,6 +1,6 @@
 # TwinLiteNet+ Large training hyperparameters
 model: large
-epochs: 100
+epochs: 30
 batch_size: 16
 num_workers: 4
 seed: 42

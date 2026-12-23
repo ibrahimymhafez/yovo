@@ -132,7 +132,7 @@ def fit_singletask(
             resume_path, model, optimizer, scheduler, ema, device=device
         )
 
-    epochs = int(hyp.get("epochs", 100))
+    epochs = int(hyp.get("epochs", 30))
     history = []
 
     for epoch in range(start_epoch, epochs):
