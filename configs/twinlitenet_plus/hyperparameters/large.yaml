@@ -1,0 +1,39 @@
+# TwinLiteNet+ Large training hyperparameters
+model: large
+epochs: 30
+batch_size: 16
+num_workers: 4
+seed: 42
+
+optimizer: adamw
+lr: 5.0e-4
+min_lr: 1.0e-6
+weight_decay: 1.0e-4
+warmup_epochs: 3
+scheduler: poly
+poly_power: 0.9
+grad_clip: 10.0
+
+ema: true
+ema_decay: 0.9999
+amp: true
+
+focal_gamma: 2.0
+focal_alpha: null
+tversky_alpha: 0.7
+tversky_beta: 0.3
+tversky_smooth: 1.0
+da_loss_weight: 1.0
+ll_loss_weight: 1.0
+
+pad_top: 12
+pad_bottom: 12
+
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 10.0
+translate: 0.1
+scale: 0.25
+shear: 0.0
+fliplr: 0.5

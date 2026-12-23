@@ -190,14 +190,16 @@ def mask_to_target(
     mask: np.ndarray,
     width: int = TARGET_WIDTH,
     height: int = TARGET_HEIGHT,
-    foreground_threshold: int = 1,
+    foreground_threshold: int = 0,
 ) -> np.ndarray:
     """Convert a raw BDD100K mask into a 2-channel ``[2, H, W]`` target.
 
     Steps:
         1. If the mask has 3 channels, convert/slice to a single 2D channel.
         2. Resize to ``(width, height)`` using bilinear interpolation.
-        3. Mark foreground pixels as ``value > foreground_threshold`` (default ``> 1``).
+        3. Mark foreground pixels as ``value > foreground_threshold`` (default ``> 0``,
+           capturing both direct ``1`` and alternative ``2`` drivable classes as well
+           as binary ``255`` lane masks).
         4. Return ``float32`` array of shape ``(2, height, width)`` with
            channel 0 = background and channel 1 = foreground.
     """

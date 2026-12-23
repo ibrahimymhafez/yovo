@@ -108,7 +108,7 @@ def test_index_bdd100k_split_missing_dir(tmp_path: Path) -> None:
 
 
 def test_mask_to_target_shape_and_threshold() -> None:
-    # Synthetic mask with values 0, 1 (background), and 2, 255 (foreground).
+    # Synthetic mask with values 0 (background), and 1 (direct), 2 (alt), 255 (lane) as foreground.
     mask = np.zeros((72, 128), dtype=np.uint8)
     mask[:, :32] = 0
     mask[:, 32:64] = 1
@@ -121,10 +121,10 @@ def test_mask_to_target_shape_and_threshold() -> None:
     assert set(np.unique(target)).issubset({0.0, 1.0})
     # Background + foreground must sum to 1 everywhere.
     assert np.allclose(target[0] + target[1], 1.0)
-    # Left quarter (0) and second quarter (1) stay background far from transition.
+    # Left quarter (0) stays background far from transition.
     assert target[1, 180, 50] == 0.0
-    assert target[1, 180, 200] == 0.0
-    # Third quarter (2) and right quarter (255) are foreground.
+    # Second quarter (1), third quarter (2), and right quarter (255) are foreground.
+    assert target[1, 180, 200] == 1.0
     assert target[1, 180, 400] == 1.0
     assert target[1, 180, 580] == 1.0
 

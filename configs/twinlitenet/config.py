@@ -21,7 +21,7 @@ class TrainConfig:
 
     # Training schedule (official repo defaults: 100 epochs, bs=16, lr=5e-4;
     # paper Sec. III.C reports bs=32 on RTX A5000 32 GB)
-    max_epochs: int = 100
+    max_epochs: int = 30
     batch_size: int = 16
     grad_accum_steps: int = 1
     lr: float = 5e-4

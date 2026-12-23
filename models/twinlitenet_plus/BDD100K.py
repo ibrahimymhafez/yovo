@@ -21,6 +21,8 @@ from typing import Any, Dict, List, Mapping, Optional, Tuple, Union
 import cv2
 import numpy as np
 
+cv2.setNumThreads(0)
+
 from models.bdd_common import (
     TARGET_HEIGHT,
     TARGET_WIDTH,
