@@ -6,7 +6,7 @@ venv/
 .ipynb_checkpoints/
 .DS_Store
 *.pt
-*.pth
+#*.pth
 
 # BDD100K dataset and media files (never commit images, masks, or videos)
 data/bdd100k/
